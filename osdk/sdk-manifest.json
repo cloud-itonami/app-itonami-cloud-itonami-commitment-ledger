@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-commitme-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiCommitmentLedg",
+  "ontologySha256": "2ba51cefcef61fb13346b98706533a16d25135ea06f853393762fb036984fe71",
+  "ontologyMetadataSha256": "3b7dec2682523af742e82219e57d99764de9ef31b5da2bdcc94472a8d2ba4803",
+  "sdkTreeSha256": "43df61d423f1c378c080f4d1af072ed43fe6af652db40cb344947acd70d3059c",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "dded7b109ed7a91b18add077fcb9ac6e17f747261f47180adcb9c26b010d7f3c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "4b9f57fe69ef0791c51cdbaebb13c3c0df817a5ccb957be50513ceac0ca1fd38"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "2d44edebbf131ce94781473539ff50111d72ec3d02a6a02dac641a52cde50478"
+    },
+    {
+      "path": "sdk/ontology/actions/approveCommitment.ts",
+      "sha256": "3e9a98634567d28ae63657da004500e0db67d533bd05b446b4b2b94f33d4c492"
+    },
+    {
+      "path": "sdk/ontology/actions/flagGovernorViolation.ts",
+      "sha256": "ec62e43d9e63b8355c7f9e785e98eed252baeab6f90631e0874524a38ab24440"
+    },
+    {
+      "path": "sdk/ontology/actions/intakeCommitment.ts",
+      "sha256": "eb90a56ab885a26d3c5b1916d94793c6cf528313218b08ce08f5c3a6a1d58c0e"
+    },
+    {
+      "path": "sdk/ontology/actions/mintCacaoAttestation.ts",
+      "sha256": "420a5cc342ba5843c92abb2ebec3e7b41635f37e2d37dc9a0a1536d0e6d2c5a5"
+    },
+    {
+      "path": "sdk/ontology/actions/releaseTranche.ts",
+      "sha256": "30d65bb36d043e640b305626da77f28832f14b8a40cb419d710b668b5bdaea30"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "55dd3664008defb04ecec3e1ae2f48186c5955fad496d3a091dae4a2bf48d885"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "5169e83b90b55e1c475a947f81a0e85221167cf5a63c8f98ab1d165025746575"
+    },
+    {
+      "path": "sdk/ontology/objects/BusinessEntity.ts",
+      "sha256": "bfaf625ba99cac6d04a8d22b6ee9aa20919ed994759d76bc9e9d76fb371a88eb"
+    },
+    {
+      "path": "sdk/ontology/objects/CacaoMintRecord.ts",
+      "sha256": "fd699cc00c4187ff83b2e6bbb678fe58d144e985199c9ff9c5d6500339a5508c"
+    },
+    {
+      "path": "sdk/ontology/objects/CommitmentRecord.ts",
+      "sha256": "240d2e4bc885c0b7cf63e6d7604139f54ec290cc646707c68b5ce94ab6cbe6fb"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorViolation.ts",
+      "sha256": "289ca479f49dbc994fc6e6f133891e5fc81f621d6d21d4052ba7af29ebe585d8"
+    },
+    {
+      "path": "sdk/ontology/objects/LenderProfile.ts",
+      "sha256": "5ce081624184fdd502cff78f90cb032f2c19ca28b0c6326c5330dfd218eb1f56"
+    },
+    {
+      "path": "sdk/ontology/objects/TrancheRelease.ts",
+      "sha256": "797c4e483d0b0565e4058e6e20be7d3226cf4675c2515cd89e4ef1bbbc117664"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
