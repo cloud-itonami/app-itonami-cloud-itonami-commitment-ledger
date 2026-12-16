@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveCommitment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     commitmentAmount: {
       displayName: 'CommitmentAmount';
       multiplicity: false;
@@ -22,12 +28,6 @@ export namespace approveCommitment {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    currentPhase: {
-      displayName: 'CurrentPhase';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,17 +53,47 @@ export namespace approveCommitment {
       nullable: false;
       type: 'string';
     };
-    governorStatus: {
-      displayName: 'GovernorStatus';
+    governorApproved: {
+      displayName: 'GovernorApproved';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    intakeTimestamp: {
+      displayName: 'IntakeTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    interestRateBasisPoints: {
+      displayName: 'InterestRateBasisPoints';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    isic6492Reference: {
-      displayName: 'Isic6492Reference';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    status: {
+      displayName: 'Status';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    termMonths: {
+      displayName: 'TermMonths';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,14 +110,14 @@ export namespace approveCommitment {
   };
 
   /**
-   * Advance a commitment record from review phase to approved, requiring governor compliance and lender verification to pass.
+   * Approves a pending commitment record after governor checks pass, transitioning status to approved.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly commitmentAmount: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly currentPhase: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -97,9 +127,19 @@ export namespace approveCommitment {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly governorApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isic6492Reference: ActionParam.PrimitiveType<'string'>;
+    readonly intakeTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly interestRateBasisPoints: ActionParam.PrimitiveType<'integer'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly status?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly termMonths: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +149,7 @@ export namespace approveCommitment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Advance a commitment record from review phase to approved, requiring governor compliance and lender verification to pass.
+     * Approves a pending commitment record after governor checks pass, transitioning status to approved.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveCommitment.Params,
@@ -124,28 +164,33 @@ export namespace approveCommitment {
 }
 
 /**
- * Advance a commitment record from review phase to approved, requiring governor compliance and lender verification to pass.
+ * Approves a pending commitment record after governor checks pass, transitioning status to approved.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"double">} commitmentAmount
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} currentPhase
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [governorStatus]
- * @param {ActionParam.PrimitiveType<"string">} isic6492Reference
+ * @param {ActionParam.PrimitiveType<"boolean">} [governorApproved]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [intakeTimestamp]
+ * @param {ActionParam.PrimitiveType<"integer">} interestRateBasisPoints
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [status]
+ * @param {ActionParam.PrimitiveType<"integer">} termMonths
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface approveCommitment extends ActionDefinition<approveCommitment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveCommitment';
-    description: 'Advance a commitment record from review phase to approved, requiring governor compliance and lender verification to pass.';
+    description: 'Approves a pending commitment record after governor checks pass, transitioning status to approved.';
     displayName: 'Approve Commitment';
     modifiedEntities: {
       CommitmentRecord: {

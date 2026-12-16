@@ -17,15 +17,18 @@ import type {
 
 export namespace CacaoMintRecord {
   export type PropertyKeys =
+    | 'actorDid'
+    | 'attestationHash'
+    | 'canonicalTargetId'
+    | 'cborPayloadSizeBytes'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'mintedAt'
-    | 'mintHash'
-    | 'providerIdentity'
-    | 'roundtripVerified'
+    | 'mintTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +37,30 @@ export namespace CacaoMintRecord {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActorDid'
+     */
+    readonly actorDid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AttestationHash'
+     */
+    readonly attestationHash: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CborPayloadSizeBytes'
+     */
+    readonly cborPayloadSizeBytes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +94,21 @@ export namespace CacaoMintRecord {
     /**
      *   property status: active
      *
-     *   display name: 'MintedAt'
+     *   display name: 'MintTimestamp'
      */
-    readonly mintedAt: $PropType['timestamp'] | undefined;
+    readonly mintTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MintHash'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly mintHash: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProviderIdentity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly providerIdentity: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RoundtripVerified'
-     */
-    readonly roundtripVerified: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +151,8 @@ export interface CacaoMintRecord extends $ObjectTypeDefinition {
     strictProps: CacaoMintRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CacaoMintRecord';
-    description: 'A CA-CACAO (Commitment Attestation and Cacao) mint event providing cryptographic attestation of commitment state.';
-    displayName: 'Cacao Mint Record';
+    description: 'A cryptographic attestation minted on-chain or in KV for a commitment event, providing tamper-evident audit trail.';
+    displayName: 'Cacao Attestation Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,10 +160,10 @@ export interface CacaoMintRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       commitmentRecord: $ObjectMetadata.Link<CommitmentRecord, false>;
@@ -151,6 +172,30 @@ export interface CacaoMintRecord extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActorDid'
+       */
+      actorDid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AttestationHash'
+       */
+      attestationHash: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CborPayloadSizeBytes'
+       */
+      cborPayloadSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +229,21 @@ export interface CacaoMintRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MintedAt'
+       *   display name: 'MintTimestamp'
        */
-      mintedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mintTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MintHash'
+       *   display name: 'OntologyVerificationState'
        */
-      mintHash: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProviderIdentity'
+       *   display name: 'RepositoryAnchorId'
        */
-      providerIdentity: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RoundtripVerified'
-       */
-      roundtripVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

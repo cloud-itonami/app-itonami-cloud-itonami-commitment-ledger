@@ -17,14 +17,18 @@ import type {
 
 export namespace GovernorViolation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'detectedAt'
+    | 'detectedTimestamp'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOverridable'
+    | 'ontologyVerificationState'
+    | 'overridable'
+    | 'repositoryAnchorId'
     | 'severity'
+    | 'sourceAction'
     | 'updatedAt'
     | 'validationDigest'
     | 'violationCode';
@@ -37,15 +41,21 @@ export namespace GovernorViolation {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DetectedAt'
+     *   display name: 'DetectedTimestamp'
      */
-    readonly detectedAt: $PropType['timestamp'] | undefined;
+    readonly detectedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +83,33 @@ export namespace GovernorViolation {
     /**
      *   property status: active
      *
-     *   display name: 'IsOverridable'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOverridable: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Overridable'
+     */
+    readonly overridable: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'Severity'
      */
     readonly severity: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceAction'
+     */
+    readonly sourceAction: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface GovernorViolation extends $ObjectTypeDefinition {
     strictProps: GovernorViolation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GovernorViolation';
-    description: 'A recorded governance violation, including hard un-overridable equity-language detections.';
+    description: 'A recorded policy violation detected by the commitment-ledger governor, including equity-language detection.';
     displayName: 'Governor Violation';
     icon: {
       type: 'blueprint';
@@ -139,10 +167,10 @@ export interface GovernorViolation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       commitmentRecord: $ObjectMetadata.Link<CommitmentRecord, false>;
@@ -154,15 +182,21 @@ export interface GovernorViolation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DetectedAt'
+       *   display name: 'DetectedTimestamp'
        */
-      detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      detectedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +224,33 @@ export interface GovernorViolation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOverridable'
+       *   display name: 'OntologyVerificationState'
        */
-      isOverridable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Overridable'
+       */
+      overridable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'Severity'
        */
       severity: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceAction'
+       */
+      sourceAction: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :confirmed)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-cloud-itonami-commitment-ledger")
   (:iri-base "https://itonami.cloud/ns/commitment-ledger#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :commitment-ledger/CommitmentRecord
     (:extends [:kotoba/Resource])
-    (:implements [:commitment-ledger/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
     (:primary-key :commitment-ledger/entityId)
-    (:required [:commitment-ledger/entityId :commitment-ledger/commitmentAmount :commitment-ledger/currentPhase :commitment-ledger/isic6492Reference :commitment-ledger/governorStatus])
-    (:invariant "A commitment must transition through phases in strict order: intake -> review -> approved -> active -> released -> closed; no phase may be s")
-    (:meaning "Lifecycle state machine governing commitment transitions"))
+    (:required [:commitment-ledger/entityId :commitment-ledger/commitmentAmount :commitment-ledger/interestRateBasisPoints :commitment-ledger/termMonths :commitment-ledger/status :commitment-ledger/governorApproved :commitment-ledger/intakeTimestamp])
+    (:invariant "A CommitmentRecord must transition through intake -> approved -> active -> released -> closed in strict order; no backward transitions are p")
+    (:meaning "governor-enforced state machine"))
 
   (class :commitment-ledger/BusinessEntity
     (:extends [:kotoba/Resource])
-    (:implements [:commitment-ledger/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
     (:primary-key :commitment-ledger/entityId)
-    (:required [:commitment-ledger/entityId :commitment-ledger/isic6492Code :commitment-ledger/registrationTimestamp :commitment-ledger/socialImpactCategory :commitment-ledger/isActive])
-    (:invariant "Any free-text field containing equity, dividend, cap-table, or investment language in a loan-based commitment is a hard, un-overridable gove")
-    (:meaning "Hard governor invariant preventing equity/dividend/cap-table language"))
+    (:required [:commitment-ledger/entityId :commitment-ledger/operatorName :commitment-ledger/registrationTimestamp :commitment-ledger/sectorCode :commitment-ledger/isic6492Verified :commitment-ledger/activeCommitmentCount])
+    (:invariant "No free-text field in any CommitmentRecord or TrancheRelease may contain equity, dividend, cap-table, or ownership-percentage language; viol")
+    (:meaning "hard governor invariant"))
 
   (class :commitment-ledger/LenderProfile
     (:extends [:kotoba/Resource])
-    (:implements [:commitment-ledger/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
     (:primary-key :commitment-ledger/entityId)
-    (:required [:commitment-ledger/entityId :commitment-ledger/lenderType :commitment-ledger/isIndividual :commitment-ledger/verificationStatus :commitment-ledger/registryLookupHash])
-    (:invariant "When a lender profile has isIndividual=true, additional verification and registry lookup checks must pass before any commitment can be appro")
-    (:meaning "Stricter validation rules for individual (non-institutional) lenders"))
+    (:required [:commitment-ledger/entityId :commitment-ledger/lenderType :commitment-ledger/licenseNumber :commitment-ledger/maxCommitmentAmount :commitment-ledger/safeguardTier :commitment-ledger/registrationTimestamp])
+    (:invariant "Individual lenders must have a safeguardTier assigned before any commitment is approved; institutional lenders (bank, licensed-institution)")
+    (:meaning "individual-lender risk classification"))
 
   (class :commitment-ledger/TrancheRelease
     (:extends [:kotoba/Resource])
-    (:implements [:commitment-ledger/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
     (:primary-key :commitment-ledger/entityId)
-    (:required [:commitment-ledger/entityId :commitment-ledger/releaseAmount :commitment-ledger/releaseSequence :commitment-ledger/releasedAt :commitment-ledger/isFinalTranche])
-    (:invariant "Tranche releaseSequence values must be strictly monotonically increasing within a commitment, and the cumulative releaseAmount across all tr")
-    (:meaning "Invariant ensuring tranche releases are ordered and bounded"))
-
-  (class :commitment-ledger/GovernorViolation
-    (:extends [:kotoba/Resource])
-    (:implements [:commitment-ledger/DomainGovernedArtifact])
-    (:primary-key :commitment-ledger/entityId)
-    (:required [:commitment-ledger/entityId :commitment-ledger/violationCode :commitment-ledger/detectedAt :commitment-ledger/isOverridable :commitment-ledger/severity])
-    (:invariant "A CA-CACAO mint must produce a base58-encoded hash that passes roundtrip verification; a failed roundtrip invalidates the attestation and mu")
-    (:meaning "Cryptographic attestation layer binding commitment state to verifiable proofs"))
+    (:required [:commitment-ledger/entityId :commitment-ledger/releaseAmount :commitment-ledger/releaseSequence :commitment-ledger/releaseTimestamp :commitment-ledger/disbursed])
+    (:invariant "Each CacaoMintRecord must reference a valid actorDid and produce a deterministic attestationHash; hash collisions across distinct commitment")
+    (:meaning "tamper-evident audit trail"))
 
   (class :commitment-ledger/CacaoMintRecord
     (:extends [:kotoba/Resource])
-    (:implements [:commitment-ledger/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
     (:primary-key :commitment-ledger/entityId)
-    (:required [:commitment-ledger/entityId :commitment-ledger/mintHash :commitment-ledger/mintedAt :commitment-ledger/roundtripVerified :commitment-ledger/providerIdentity])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A CA-CACAO (Commitment Attestation and Cacao) mint event providing cryptographic attestation of commitment state."))
+    (:required [:commitment-ledger/entityId :commitment-ledger/attestationHash :commitment-ledger/mintTimestamp :commitment-ledger/actorDid :commitment-ledger/cborPayloadSizeBytes])
+    (:invariant "TrancheRelease records under a single CommitmentRecord must have strictly monotonically increasing releaseSequence values with no gaps.")
+    (:meaning "disbursement ordering constraint"))
 
-  (relation :commitment-ledger/businessCommitments
+  (class :commitment-ledger/GovernorViolation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :commitment-ledger/entityId)
+    (:required [:commitment-ledger/entityId :commitment-ledger/violationCode :commitment-ledger/severity :commitment-ledger/detectedTimestamp :commitment-ledger/overridable :commitment-ledger/sourceAction])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A recorded policy violation detected by the commitment-ledger governor, including equity-language detection."))
+
+  (relation :commitment-ledger/businessEntityCommitments
     (:from :commitment-ledger/BusinessEntity)
     (:to :commitment-ledger/CommitmentRecord)
     (:foreign-key :commitment-ledger/entityId))
 
-  (relation :commitment-ledger/lenderCommitments
+  (relation :commitment-ledger/lenderProfileCommitments
     (:from :commitment-ledger/LenderProfile)
     (:to :commitment-ledger/CommitmentRecord)
     (:foreign-key :commitment-ledger/entityId))
 
-  (relation :commitment-ledger/commitmentTranches
+  (relation :commitment-ledger/commitmentTrancheReleases
     (:from :commitment-ledger/CommitmentRecord)
     (:to :commitment-ledger/TrancheRelease)
     (:foreign-key :commitment-ledger/entityId))
 
-  (relation :commitment-ledger/commitmentViolations
+  (relation :commitment-ledger/commitmentCacaoAttestations
+    (:from :commitment-ledger/CommitmentRecord)
+    (:to :commitment-ledger/CacaoMintRecord)
+    (:foreign-key :commitment-ledger/entityId))
+
+  (relation :commitment-ledger/commitmentGovernorViolations
     (:from :commitment-ledger/CommitmentRecord)
     (:to :commitment-ledger/GovernorViolation)
     (:foreign-key :commitment-ledger/entityId))
 
-  (relation :commitment-ledger/commitmentMints
+  (cross-relation :commitment-ledger/commitmentLedgerToRepositoryAnchor
     (:from :commitment-ledger/CommitmentRecord)
-    (:to :commitment-ledger/CacaoMintRecord)
-    (:foreign-key :commitment-ledger/entityId))
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :commitment-ledger/repositoryAnchorId))
+
+  (cross-relation :commitment-ledger/commitmentLedgerToCanonicalParent
+    (:from :commitment-ledger/CommitmentRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :commitment-ledger/canonicalTargetId))
 
   (action :commitment-ledger/intake-commitment
     (:target :commitment-ledger/CommitmentRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a new commitment record from a self-registered business entity, validating ISIC-6492 reference and initiating the governor compliance check."))
+    (:meaning "Creates a new commitment record from a self-registered business entity and lender profile, triggering governor policy evaluation."))
 
   (action :commitment-ledger/approve-commitment
     (:target :commitment-ledger/CommitmentRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Advance a commitment record from review phase to approved, requiring governor compliance and lender verification to pass."))
+    (:meaning "Approves a pending commitment record after governor checks pass, transitioning status to approved."))
 
   (action :commitment-ledger/release-tranche
     (:target :commitment-ledger/TrancheRelease)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create and execute a partial disbursement tranche within an approved commitment, enforcing sequence ordering and cumulative amount caps."))
+    (:meaning "Creates a new tranche release event against an approved commitment record and marks the disbursement."))
 
   (action :commitment-ledger/mint-cacao-attestation
     (:target :commitment-ledger/CacaoMintRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Generate a CA-CACAO cryptographic attestation for a commitment record, performing base58 encoding and roundtrip verification."))
+    (:meaning "Mints a cryptographic cacao attestation for a commitment event, producing a tamper-evident audit record."))
 
   (action :commitment-ledger/flag-governor-violation
     (:target :commitment-ledger/GovernorViolation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a governance violation against a commitment, with equity-language violations being hard and un-overridable."))
+    (:meaning "Records a governor policy violation detected during commitment processing, with mandatory non-overridable flagging for equity-language violations."))
 
 )

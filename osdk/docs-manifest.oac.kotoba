@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-cloud-itonami-commitment-ledger
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.commitmentledger.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-commitment-ledger")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 21477)
+    (:md/sha256 "9114434550fca6e3f536bbd6a0eca916e37f7bae4b052a51164d4bc269069ac5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/adr/0001-architecture.md")
+    (:md/role :adr)
+    (:md/bytes 19125)
+    (:md/sha256 "00875755ca2997c8cc77ac3d175a231b578e0a0b8d533538fbde32c31a61d9b9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/adr/0002-http-edge-live-registry-verification.md")
+    (:md/role :adr)
+    (:md/bytes 14944)
+    (:md/sha256 "81e1f90ba522e414bf57c12c4f1192488b2172f2384e07ffa38e611643296fb0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/adr/0003-isic6492-wiring-and-approval-resume.md")
+    (:md/role :adr)
+    (:md/bytes 20130)
+    (:md/sha256 "da2a90be0db74503f3beba7569c7e3444e4d8193e9fe7d24a1baf010e83d6467"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/adr/0004-kotobase-persistence-migration.md")
+    (:md/role :adr)
+    (:md/bytes 11958)
+    (:md/sha256 "415523cad9fe2acacb1e31665c8f97846963695dcaf3be08e9ba027f01375466"))
+
+)
