@@ -14,8 +14,10 @@ export {
   BusinessEntity,
   CacaoMintRecord,
   CommitmentRecord,
+  RepositoryAnchor,
   GovernorViolation,
   LenderProfile,
+  SekaiShushuDomain,
   TrancheRelease,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

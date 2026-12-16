@@ -11,6 +11,30 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace mintCacaoAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    actorDid: {
+      displayName: 'ActorDid';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    attestationHash: {
+      displayName: 'AttestationHash';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    cborPayloadSizeBytes: {
+      displayName: 'CborPayloadSizeBytes';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,29 +65,23 @@ export namespace mintCacaoAttestation {
       nullable: false;
       type: 'string';
     };
-    mintedAt: {
-      displayName: 'MintedAt';
+    mintTimestamp: {
+      displayName: 'MintTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    mintHash: {
-      displayName: 'MintHash';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    providerIdentity: {
-      displayName: 'ProviderIdentity';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    roundtripVerified: {
-      displayName: 'RoundtripVerified';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +98,17 @@ export namespace mintCacaoAttestation {
   };
 
   /**
-   * Generate a CA-CACAO cryptographic attestation for a commitment record, performing base58 encoding and roundtrip verification.
+   * Mints a cryptographic cacao attestation for a commitment event, producing a tamper-evident audit record.
    */
   export interface Params {
+    readonly actorDid: ActionParam.PrimitiveType<'string'>;
+
+    readonly attestationHash: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly cborPayloadSizeBytes?: ActionParam.PrimitiveType<'integer'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +119,11 @@ export namespace mintCacaoAttestation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly mintedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly mintTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly mintHash: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly providerIdentity?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly roundtripVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace mintCacaoAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generate a CA-CACAO cryptographic attestation for a commitment record, performing base58 encoding and roundtrip verification.
+     * Mints a cryptographic cacao attestation for a commitment event, producing a tamper-evident audit record.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: mintCacaoAttestation.Params,
@@ -124,28 +148,31 @@ export namespace mintCacaoAttestation {
 }
 
 /**
- * Generate a CA-CACAO cryptographic attestation for a commitment record, performing base58 encoding and roundtrip verification.
+ * Mints a cryptographic cacao attestation for a commitment event, producing a tamper-evident audit record.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} actorDid
+ * @param {ActionParam.PrimitiveType<"string">} attestationHash
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} [cborPayloadSizeBytes]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} mintedAt
- * @param {ActionParam.PrimitiveType<"string">} mintHash
- * @param {ActionParam.PrimitiveType<"string">} [providerIdentity]
- * @param {ActionParam.PrimitiveType<"boolean">} roundtripVerified
+ * @param {ActionParam.PrimitiveType<"timestamp">} mintTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface mintCacaoAttestation extends ActionDefinition<mintCacaoAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'mintCacaoAttestation';
-    description: 'Generate a CA-CACAO cryptographic attestation for a commitment record, performing base58 encoding and roundtrip verification.';
+    description: 'Mints a cryptographic cacao attestation for a commitment event, producing a tamper-evident audit record.';
     displayName: 'Mint Cacao Attestation';
     modifiedEntities: {
       CacaoMintRecord: {

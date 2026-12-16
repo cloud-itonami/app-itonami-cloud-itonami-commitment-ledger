@@ -17,15 +17,18 @@ import type {
 
 export namespace TrancheRelease {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'disbursed'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFinalTranche'
+    | 'ontologyVerificationState'
     | 'releaseAmount'
-    | 'releasedAt'
     | 'releaseSequence'
+    | 'releaseTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,9 +40,21 @@ export namespace TrancheRelease {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Disbursed'
+     */
+    readonly disbursed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +82,9 @@ export namespace TrancheRelease {
     /**
      *   property status: active
      *
-     *   display name: 'IsFinalTranche'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isFinalTranche: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +94,21 @@ export namespace TrancheRelease {
     /**
      *   property status: active
      *
-     *   display name: 'ReleasedAt'
-     */
-    readonly releasedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ReleaseSequence'
      */
     readonly releaseSequence: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReleaseTimestamp'
+     */
+    readonly releaseTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface TrancheRelease extends $ObjectTypeDefinition {
     strictProps: TrancheRelease.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TrancheRelease';
-    description: 'A partial disbursement event within an approved commitment, releasing funds in stages.';
+    description: 'A partial disbursement event within an approved commitment record.';
     displayName: 'Tranche Release';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface TrancheRelease extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       commitmentRecord: $ObjectMetadata.Link<CommitmentRecord, false>;
@@ -154,9 +175,21 @@ export interface TrancheRelease extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Disbursed'
+       */
+      disbursed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +217,9 @@ export interface TrancheRelease extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFinalTranche'
+       *   display name: 'OntologyVerificationState'
        */
-      isFinalTranche: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +229,21 @@ export interface TrancheRelease extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReleasedAt'
-       */
-      releasedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ReleaseSequence'
        */
       releaseSequence: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReleaseTimestamp'
+       */
+      releaseTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

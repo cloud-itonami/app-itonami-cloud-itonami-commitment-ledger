@@ -17,23 +17,33 @@ import type {
 
 export namespace LenderProfile {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isIndividual'
     | 'lenderType'
-    | 'registryLookupHash'
+    | 'licenseNumber'
+    | 'maxCommitmentAmount'
+    | 'ontologyVerificationState'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
+    | 'safeguardTier'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verificationStatus';
+    | 'validationDigest';
 
   export interface Links {
-    readonly commitments: CommitmentRecord.ObjectSet;
+    readonly commitmentRecords: CommitmentRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,21 +77,45 @@ export namespace LenderProfile {
     /**
      *   property status: active
      *
-     *   display name: 'IsIndividual'
-     */
-    readonly isIndividual: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LenderType'
      */
     readonly lenderType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistryLookupHash'
+     *   display name: 'LicenseNumber'
      */
-    readonly registryLookupHash: $PropType['string'] | undefined;
+    readonly licenseNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MaxCommitmentAmount'
+     */
+    readonly maxCommitmentAmount: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationTimestamp'
+     */
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SafeguardTier'
+     */
+    readonly safeguardTier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,12 +128,6 @@ export namespace LenderProfile {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerificationStatus'
-     */
-    readonly verificationStatus: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +158,7 @@ export interface LenderProfile extends $ObjectTypeDefinition {
     strictProps: LenderProfile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LenderProfile';
-    description: 'A lender entity (bank, licensed institution, or individual) eligible to provide loan-based commitments.';
+    description: 'A licensed institution or individual lender eligible to provide loan-based financial support.';
     displayName: 'Lender Profile';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface LenderProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      commitments: $ObjectMetadata.Link<CommitmentRecord, true>;
+      commitmentRecords: $ObjectMetadata.Link<CommitmentRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,21 +218,45 @@ export interface LenderProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsIndividual'
-       */
-      isIndividual: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LenderType'
        */
       lenderType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistryLookupHash'
+       *   display name: 'LicenseNumber'
        */
-      registryLookupHash: $PropertyDef<'string', 'nullable', 'single'>;
+      licenseNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MaxCommitmentAmount'
+       */
+      maxCommitmentAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationTimestamp'
+       */
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SafeguardTier'
+       */
+      safeguardTier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,12 +269,6 @@ export interface LenderProfile extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerificationStatus'
-       */
-      verificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.LenderProfile';
     status: 'ACTIVE';

@@ -17,23 +17,39 @@ import type {
 
 export namespace BusinessEntity {
   export type PropertyKeys =
+    | 'activeCommitmentCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'isic6492Code'
+    | 'isic6492Verified'
+    | 'ontologyVerificationState'
+    | 'operatorName'
     | 'registrationTimestamp'
-    | 'socialImpactCategory'
+    | 'repositoryAnchorId'
+    | 'sectorCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly commitments: CommitmentRecord.ObjectSet;
+    readonly commitmentRecords: CommitmentRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActiveCommitmentCount'
+     */
+    readonly activeCommitmentCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,15 +83,21 @@ export namespace BusinessEntity {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'Isic6492Verified'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isic6492Verified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Isic6492Code'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isic6492Code: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OperatorName'
+     */
+    readonly operatorName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +107,15 @@ export namespace BusinessEntity {
     /**
      *   property status: active
      *
-     *   display name: 'SocialImpactCategory'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly socialImpactCategory: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SectorCode'
+     */
+    readonly sectorCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface BusinessEntity extends $ObjectTypeDefinition {
     strictProps: BusinessEntity.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BusinessEntity';
-    description: "A self-registered young entrepreneur's business, identified via ISIC-6492 and the cloud-itonami self-registration flow.";
+    description: "An individually self-registered young entrepreneur's business registered via the cloud-itonami self-registration flow.";
     displayName: 'Business Entity';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,30 @@ export interface BusinessEntity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      commitments: $ObjectMetadata.Link<CommitmentRecord, true>;
+      commitmentRecords: $ObjectMetadata.Link<CommitmentRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActiveCommitmentCount'
+       */
+      activeCommitmentCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,15 +224,21 @@ export interface BusinessEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'Isic6492Verified'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isic6492Verified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Isic6492Code'
+       *   display name: 'OntologyVerificationState'
        */
-      isic6492Code: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OperatorName'
+       */
+      operatorName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +248,15 @@ export interface BusinessEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SocialImpactCategory'
+       *   display name: 'RepositoryAnchorId'
        */
-      socialImpactCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SectorCode'
+       */
+      sectorCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-commitment": {
       "apiName": "approve-commitment",
-      "description": "Advance a commitment record from review phase to approved, requiring governor compliance and lender verification to pass.",
+      "description": "Approves a pending commitment record after governor checks pass, transitioning status to approved.",
       "displayName": "Approve Commitment",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "commitmentAmount": {
           "dataType": {
             "type": "double"
@@ -26,15 +35,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "currentPhase": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CurrentPhase",
           "required": true,
           "typeClasses": []
         },
@@ -118,21 +118,66 @@
             }
           }
         },
-        "governorStatus": {
+        "governorApproved": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "GovernorStatus",
+          "displayName": "GovernorApproved",
           "required": false,
           "typeClasses": []
         },
-        "isic6492Reference": {
+        "intakeTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "IntakeTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "interestRateBasisPoints": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "InterestRateBasisPoints",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Isic6492Reference",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": false,
+          "typeClasses": []
+        },
+        "termMonths": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TermMonths",
           "required": true,
           "typeClasses": []
         },
@@ -160,7 +205,7 @@
     },
     "flag-governor-violation": {
       "apiName": "flag-governor-violation",
-      "description": "Record a governance violation against a commitment, with equity-language violations being hard and un-overridable.",
+      "description": "Records a governor policy violation detected during commitment processing, with mandatory non-overridable flagging for equity-language violations.",
       "displayName": "Flag Governor Violation",
       "operations": [
         {
@@ -169,6 +214,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -178,12 +232,12 @@
           "required": true,
           "typeClasses": []
         },
-        "detectedAt": {
+        "detectedTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "DetectedAt",
+          "displayName": "DetectedTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -267,13 +321,31 @@
             }
           }
         },
-        "isOverridable": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "overridable": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsOverridable",
-          "required": true,
+          "displayName": "Overridable",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "severity": {
@@ -282,6 +354,15 @@
           },
           "description": "",
           "displayName": "Severity",
+          "required": true,
+          "typeClasses": []
+        },
+        "sourceAction": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceAction",
           "required": false,
           "typeClasses": []
         },
@@ -318,7 +399,7 @@
     },
     "intake-commitment": {
       "apiName": "intake-commitment",
-      "description": "Create a new commitment record from a self-registered business entity, validating ISIC-6492 reference and initiating the governor compliance check.",
+      "description": "Creates a new commitment record from a self-registered business entity and lender profile, triggering governor policy evaluation.",
       "displayName": "Intake Commitment",
       "operations": [
         {
@@ -327,6 +408,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "commitmentAmount": {
           "dataType": {
             "type": "double"
@@ -342,15 +432,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "currentPhase": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CurrentPhase",
           "required": true,
           "typeClasses": []
         },
@@ -434,21 +515,66 @@
             }
           }
         },
-        "governorStatus": {
+        "governorApproved": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "GovernorStatus",
+          "displayName": "GovernorApproved",
           "required": false,
           "typeClasses": []
         },
-        "isic6492Reference": {
+        "intakeTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "IntakeTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "interestRateBasisPoints": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "InterestRateBasisPoints",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Isic6492Reference",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": false,
+          "typeClasses": []
+        },
+        "termMonths": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TermMonths",
           "required": true,
           "typeClasses": []
         },
@@ -476,7 +602,7 @@
     },
     "mint-cacao-attestation": {
       "apiName": "mint-cacao-attestation",
-      "description": "Generate a CA-CACAO cryptographic attestation for a commitment record, performing base58 encoding and roundtrip verification.",
+      "description": "Mints a cryptographic cacao attestation for a commitment event, producing a tamper-evident audit record.",
       "displayName": "Mint Cacao Attestation",
       "operations": [
         {
@@ -485,6 +611,42 @@
         }
       ],
       "parameters": {
+        "actorDid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorDid",
+          "required": true,
+          "typeClasses": []
+        },
+        "attestationHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AttestationHash",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cborPayloadSizeBytes": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CborPayloadSizeBytes",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -574,40 +736,31 @@
             }
           }
         },
-        "mintHash": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MintHash",
-          "required": true,
-          "typeClasses": []
-        },
-        "mintedAt": {
+        "mintTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "MintedAt",
+          "displayName": "MintTimestamp",
           "required": true,
           "typeClasses": []
         },
-        "providerIdentity": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProviderIdentity",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "roundtripVerified": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RoundtripVerified",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -634,7 +787,7 @@
     },
     "release-tranche": {
       "apiName": "release-tranche",
-      "description": "Create and execute a partial disbursement tranche within an approved commitment, enforcing sequence ordering and cumulative amount caps.",
+      "description": "Creates a new tranche release event against an approved commitment record and marks the disbursement.",
       "displayName": "Release Tranche",
       "operations": [
         {
@@ -643,6 +796,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -650,6 +812,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "disbursed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Disbursed",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -732,12 +903,12 @@
             }
           }
         },
-        "isFinalTranche": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsFinalTranche",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -759,13 +930,22 @@
           "required": true,
           "typeClasses": []
         },
-        "releasedAt": {
+        "releaseTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ReleasedAt",
+          "displayName": "ReleaseTimestamp",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -793,117 +973,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-commitment-ledger under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BusinessEntity": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -912,10 +1084,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "commitments",
+          "apiName": "commitmentRecords",
           "cardinality": "MANY",
-          "displayName": "commitments",
-          "linkTypeRid": "ri.BusinessEntity.business-commitments.CommitmentRecord",
+          "displayName": "commitmentRecords",
+          "linkTypeRid": "ri.BusinessEntity.business-entity-commitments.CommitmentRecord",
           "objectTypeApiName": "CommitmentRecord",
           "status": "ACTIVE"
         }
@@ -924,7 +1096,7 @@
         "aliases": [],
         "apiName": "BusinessEntity",
         "datasources": [],
-        "description": "A self-registered young entrepreneur's business, identified via ISIC-6492 and the cloud-itonami self-registration flow.",
+        "description": "An individually self-registered young entrepreneur's business registered via the cloud-itonami self-registration flow.",
         "displayName": "Business Entity",
         "icon": {
           "color": "#2D72D2",
@@ -934,6 +1106,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activeCommitmentCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ActiveCommitmentCount",
+            "rid": "ri.BusinessEntity.activeCommitmentCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BusinessEntity.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -994,24 +1190,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isic6492Verified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.BusinessEntity.isActive",
+            "displayName": "Isic6492Verified",
+            "rid": "ri.BusinessEntity.isic6492Verified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isic6492Code": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Isic6492Code",
-            "rid": "ri.BusinessEntity.isic6492Code",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BusinessEntity.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "operatorName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OperatorName",
+            "rid": "ri.BusinessEntity.operatorName",
             "status": {
               "type": "active"
             },
@@ -1030,12 +1238,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "socialImpactCategory": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SocialImpactCategory",
-            "rid": "ri.BusinessEntity.socialImpactCategory",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BusinessEntity.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sectorCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SectorCode",
+            "rid": "ri.BusinessEntity.sectorCode",
             "status": {
               "type": "active"
             },
@@ -1076,7 +1296,7 @@
     "CacaoMintRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1089,7 +1309,7 @@
           "cardinality": "ONE",
           "displayName": "commitmentRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CommitmentRecord.commitment-mints.CacaoMintRecord",
+          "linkTypeRid": "ri.CommitmentRecord.commitment-cacao-attestations.CacaoMintRecord",
           "objectTypeApiName": "CommitmentRecord",
           "status": "ACTIVE"
         }
@@ -1098,8 +1318,8 @@
         "aliases": [],
         "apiName": "CacaoMintRecord",
         "datasources": [],
-        "description": "A CA-CACAO (Commitment Attestation and Cacao) mint event providing cryptographic attestation of commitment state.",
-        "displayName": "Cacao Mint Record",
+        "description": "A cryptographic attestation minted on-chain or in KV for a commitment event, providing tamper-evident audit trail.",
+        "displayName": "Cacao Attestation Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1108,6 +1328,54 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "actorDid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActorDid",
+            "rid": "ri.CacaoMintRecord.actorDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "attestationHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AttestationHash",
+            "rid": "ri.CacaoMintRecord.attestationHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CacaoMintRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cborPayloadSizeBytes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CborPayloadSizeBytes",
+            "rid": "ri.CacaoMintRecord.cborPayloadSizeBytes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1168,48 +1436,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mintHash": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "MintHash",
-            "rid": "ri.CacaoMintRecord.mintHash",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "mintedAt": {
+          "mintTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "MintedAt",
-            "rid": "ri.CacaoMintRecord.mintedAt",
+            "displayName": "MintTimestamp",
+            "rid": "ri.CacaoMintRecord.mintTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "providerIdentity": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProviderIdentity",
-            "rid": "ri.CacaoMintRecord.providerIdentity",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CacaoMintRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "roundtripVerified": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "RoundtripVerified",
-            "rid": "ri.CacaoMintRecord.roundtripVerified",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CacaoMintRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1250,7 +1506,7 @@
     "CommitmentRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1263,7 +1519,7 @@
           "cardinality": "ONE",
           "displayName": "businessEntity",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BusinessEntity.business-commitments.CommitmentRecord",
+          "linkTypeRid": "ri.BusinessEntity.business-entity-commitments.CommitmentRecord",
           "objectTypeApiName": "BusinessEntity",
           "status": "ACTIVE"
         },
@@ -1272,32 +1528,50 @@
           "cardinality": "ONE",
           "displayName": "lenderProfile",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.LenderProfile.lender-commitments.CommitmentRecord",
+          "linkTypeRid": "ri.LenderProfile.lender-profile-commitments.CommitmentRecord",
           "objectTypeApiName": "LenderProfile",
           "status": "ACTIVE"
         },
         {
-          "apiName": "tranches",
+          "apiName": "trancheReleases",
           "cardinality": "MANY",
-          "displayName": "tranches",
-          "linkTypeRid": "ri.CommitmentRecord.commitment-tranches.TrancheRelease",
+          "displayName": "trancheReleases",
+          "linkTypeRid": "ri.CommitmentRecord.commitment-tranche-releases.TrancheRelease",
           "objectTypeApiName": "TrancheRelease",
           "status": "ACTIVE"
         },
         {
-          "apiName": "violations",
+          "apiName": "cacaoMintRecords",
           "cardinality": "MANY",
-          "displayName": "violations",
-          "linkTypeRid": "ri.CommitmentRecord.commitment-violations.GovernorViolation",
+          "displayName": "cacaoMintRecords",
+          "linkTypeRid": "ri.CommitmentRecord.commitment-cacao-attestations.CacaoMintRecord",
+          "objectTypeApiName": "CacaoMintRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "governorViolations",
+          "cardinality": "MANY",
+          "displayName": "governorViolations",
+          "linkTypeRid": "ri.CommitmentRecord.commitment-governor-violations.GovernorViolation",
           "objectTypeApiName": "GovernorViolation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "mintRecords",
-          "cardinality": "MANY",
-          "displayName": "mintRecords",
-          "linkTypeRid": "ri.CommitmentRecord.commitment-mints.CacaoMintRecord",
-          "objectTypeApiName": "CacaoMintRecord",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.commitment-ledger-to-repository-anchor.CommitmentRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.commitment-ledger-to-canonical-parent.CommitmentRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1305,7 +1579,7 @@
         "aliases": [],
         "apiName": "CommitmentRecord",
         "datasources": [],
-        "description": "A loan-based commitment between a self-registered business and a lender, tracked through its lifecycle phases.",
+        "description": "A loan-based commitment linking a business entity to a lender profile, governed by the commitment-ledger governor.",
         "displayName": "Commitment Record",
         "icon": {
           "color": "#2D72D2",
@@ -1315,6 +1589,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CommitmentRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "commitmentAmount": {
             "dataType": {
               "type": "double"
@@ -1333,18 +1619,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.CommitmentRecord.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "currentPhase": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CurrentPhase",
-            "rid": "ri.CommitmentRecord.currentPhase",
             "status": {
               "type": "active"
             },
@@ -1399,24 +1673,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governorStatus": {
+          "governorApproved": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "GovernorStatus",
-            "rid": "ri.CommitmentRecord.governorStatus",
+            "displayName": "GovernorApproved",
+            "rid": "ri.CommitmentRecord.governorApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isic6492Reference": {
+          "intakeTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "IntakeTimestamp",
+            "rid": "ri.CommitmentRecord.intakeTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "interestRateBasisPoints": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "InterestRateBasisPoints",
+            "rid": "ri.CommitmentRecord.interestRateBasisPoints",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Isic6492Reference",
-            "rid": "ri.CommitmentRecord.isic6492Reference",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CommitmentRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CommitmentRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.CommitmentRecord.status",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "termMonths": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TermMonths",
+            "rid": "ri.CommitmentRecord.termMonths",
             "status": {
               "type": "active"
             },
@@ -1457,7 +1791,7 @@
     "GovernorViolation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1470,7 +1804,7 @@
           "cardinality": "ONE",
           "displayName": "commitmentRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CommitmentRecord.commitment-violations.GovernorViolation",
+          "linkTypeRid": "ri.CommitmentRecord.commitment-governor-violations.GovernorViolation",
           "objectTypeApiName": "CommitmentRecord",
           "status": "ACTIVE"
         }
@@ -1479,7 +1813,7 @@
         "aliases": [],
         "apiName": "GovernorViolation",
         "datasources": [],
-        "description": "A recorded governance violation, including hard un-overridable equity-language detections.",
+        "description": "A recorded policy violation detected by the commitment-ledger governor, including equity-language detection.",
         "displayName": "Governor Violation",
         "icon": {
           "color": "#2D72D2",
@@ -1489,6 +1823,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GovernorViolation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1501,12 +1847,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "detectedAt": {
+          "detectedTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "DetectedAt",
-            "rid": "ri.GovernorViolation.detectedAt",
+            "displayName": "DetectedTimestamp",
+            "rid": "ri.GovernorViolation.detectedTimestamp",
             "status": {
               "type": "active"
             },
@@ -1561,12 +1907,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOverridable": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GovernorViolation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "overridable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsOverridable",
-            "rid": "ri.GovernorViolation.isOverridable",
+            "displayName": "Overridable",
+            "rid": "ri.GovernorViolation.overridable",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GovernorViolation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1579,6 +1949,18 @@
             },
             "displayName": "Severity",
             "rid": "ri.GovernorViolation.severity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceAction": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceAction",
+            "rid": "ri.GovernorViolation.sourceAction",
             "status": {
               "type": "active"
             },
@@ -1631,7 +2013,7 @@
     "LenderProfile": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1640,10 +2022,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "commitments",
+          "apiName": "commitmentRecords",
           "cardinality": "MANY",
-          "displayName": "commitments",
-          "linkTypeRid": "ri.LenderProfile.lender-commitments.CommitmentRecord",
+          "displayName": "commitmentRecords",
+          "linkTypeRid": "ri.LenderProfile.lender-profile-commitments.CommitmentRecord",
           "objectTypeApiName": "CommitmentRecord",
           "status": "ACTIVE"
         }
@@ -1652,7 +2034,7 @@
         "aliases": [],
         "apiName": "LenderProfile",
         "datasources": [],
-        "description": "A lender entity (bank, licensed institution, or individual) eligible to provide loan-based commitments.",
+        "description": "A licensed institution or individual lender eligible to provide loan-based financial support.",
         "displayName": "Lender Profile",
         "icon": {
           "color": "#2D72D2",
@@ -1662,6 +2044,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LenderProfile.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1722,18 +2116,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isIndividual": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsIndividual",
-            "rid": "ri.LenderProfile.isIndividual",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "lenderType": {
             "dataType": {
               "type": "string"
@@ -1746,12 +2128,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registryLookupHash": {
+          "licenseNumber": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegistryLookupHash",
-            "rid": "ri.LenderProfile.registryLookupHash",
+            "displayName": "LicenseNumber",
+            "rid": "ri.LenderProfile.licenseNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maxCommitmentAmount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MaxCommitmentAmount",
+            "rid": "ri.LenderProfile.maxCommitmentAmount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LenderProfile.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.LenderProfile.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LenderProfile.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "safeguardTier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SafeguardTier",
+            "rid": "ri.LenderProfile.safeguardTier",
             "status": {
               "type": "active"
             },
@@ -1781,18 +2223,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verificationStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VerificationStatus",
-            "rid": "ri.LenderProfile.verificationStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.LenderProfile",
@@ -1804,7 +2234,7 @@
     "TrancheRelease": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1817,7 +2247,7 @@
           "cardinality": "ONE",
           "displayName": "commitmentRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CommitmentRecord.commitment-tranches.TrancheRelease",
+          "linkTypeRid": "ri.CommitmentRecord.commitment-tranche-releases.TrancheRelease",
           "objectTypeApiName": "CommitmentRecord",
           "status": "ACTIVE"
         }
@@ -1826,7 +2256,7 @@
         "aliases": [],
         "apiName": "TrancheRelease",
         "datasources": [],
-        "description": "A partial disbursement event within an approved commitment, releasing funds in stages.",
+        "description": "A partial disbursement event within an approved commitment record.",
         "displayName": "Tranche Release",
         "icon": {
           "color": "#2D72D2",
@@ -1836,12 +2266,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TrancheRelease.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.TrancheRelease.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "disbursed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Disbursed",
+            "rid": "ri.TrancheRelease.disbursed",
             "status": {
               "type": "active"
             },
@@ -1896,12 +2350,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFinalTranche": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsFinalTranche",
-            "rid": "ri.TrancheRelease.isFinalTranche",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TrancheRelease.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1932,12 +2386,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "releasedAt": {
+          "releaseTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ReleasedAt",
-            "rid": "ri.TrancheRelease.releasedAt",
+            "displayName": "ReleaseTimestamp",
+            "rid": "ri.TrancheRelease.releaseTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TrancheRelease.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1974,54 +2440,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "commitmentLedgerGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "commitmentLedgerGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.commitment-ledger-to-repository-anchor.CommitmentRecord",
+          "objectTypeApiName": "CommitmentRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "commitmentLedgerDomainItems",
+          "cardinality": "MANY",
+          "displayName": "commitmentLedgerDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.commitment-ledger-to-canonical-parent.CommitmentRecord",
+          "objectTypeApiName": "CommitmentRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCloudItonamiCommitmentLedg",
-    "description": "A governed loan-based commitment matching layer connecting self-registered young entrepreneurs to licensed and individual lenders with strict safeguards against equity language.",
+    "description": "A governed loan-based commitment matching layer connecting self-registered young entrepreneurs to licensed and individual lenders with strict equity-language safeguards.",
     "displayName": "Commitment Ledger",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-commitme-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

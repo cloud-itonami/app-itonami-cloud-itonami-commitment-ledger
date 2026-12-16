@@ -4,8 +4,10 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { BusinessEntity } from './BusinessEntity.js';
 import type { LenderProfile } from './LenderProfile.js';
 import type { TrancheRelease } from './TrancheRelease.js';
-import type { GovernorViolation } from './GovernorViolation.js';
 import type { CacaoMintRecord } from './CacaoMintRecord.js';
+import type { GovernorViolation } from './GovernorViolation.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,27 +23,40 @@ import type {
 
 export namespace CommitmentRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'commitmentAmount'
     | 'createdAt'
-    | 'currentPhase'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorStatus'
-    | 'isic6492Reference'
+    | 'governorApproved'
+    | 'intakeTimestamp'
+    | 'interestRateBasisPoints'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'status'
+    | 'termMonths'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly businessEntity: $SingleLinkAccessor<BusinessEntity>;
+    readonly cacaoMintRecords: CacaoMintRecord.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly governorViolations: GovernorViolation.ObjectSet;
     readonly lenderProfile: $SingleLinkAccessor<LenderProfile>;
-    readonly mintRecords: CacaoMintRecord.ObjectSet;
-    readonly tranches: TrancheRelease.ObjectSet;
-    readonly violations: GovernorViolation.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly trancheReleases: TrancheRelease.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,12 +69,6 @@ export namespace CommitmentRecord {
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CurrentPhase'
-     */
-    readonly currentPhase: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,15 +96,45 @@ export namespace CommitmentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorStatus'
+     *   display name: 'GovernorApproved'
      */
-    readonly governorStatus: $PropType['string'] | undefined;
+    readonly governorApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Isic6492Reference'
+     *   display name: 'IntakeTimestamp'
      */
-    readonly isic6492Reference: $PropType['string'] | undefined;
+    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'InterestRateBasisPoints'
+     */
+    readonly interestRateBasisPoints: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TermMonths'
+     */
+    readonly termMonths: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -138,7 +177,7 @@ export interface CommitmentRecord extends $ObjectTypeDefinition {
     strictProps: CommitmentRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CommitmentRecord';
-    description: 'A loan-based commitment between a self-registered business and a lender, tracked through its lifecycle phases.';
+    description: 'A loan-based commitment linking a business entity to a lender profile, governed by the commitment-ledger governor.';
     displayName: 'Commitment Record';
     icon: {
       type: 'blueprint';
@@ -147,22 +186,30 @@ export interface CommitmentRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       businessEntity: $ObjectMetadata.Link<BusinessEntity, false>;
+      cacaoMintRecords: $ObjectMetadata.Link<CacaoMintRecord, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      governorViolations: $ObjectMetadata.Link<GovernorViolation, true>;
       lenderProfile: $ObjectMetadata.Link<LenderProfile, false>;
-      mintRecords: $ObjectMetadata.Link<CacaoMintRecord, true>;
-      tranches: $ObjectMetadata.Link<TrancheRelease, true>;
-      violations: $ObjectMetadata.Link<GovernorViolation, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      trancheReleases: $ObjectMetadata.Link<TrancheRelease, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,12 +222,6 @@ export interface CommitmentRecord extends $ObjectTypeDefinition {
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CurrentPhase'
-       */
-      currentPhase: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,15 +249,45 @@ export interface CommitmentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorStatus'
+       *   display name: 'GovernorApproved'
        */
-      governorStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      governorApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Isic6492Reference'
+       *   display name: 'IntakeTimestamp'
        */
-      isic6492Reference: $PropertyDef<'string', 'nullable', 'single'>;
+      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'InterestRateBasisPoints'
+       */
+      interestRateBasisPoints: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TermMonths'
+       */
+      termMonths: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
